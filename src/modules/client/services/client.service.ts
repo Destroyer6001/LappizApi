@@ -12,9 +12,7 @@ export class ClientService {
 
         if (exits)
         {
-            throw new BadRequestException(
-                ApiResponseDto.error('El correo ya está registrado'),
-            );
+            return ApiResponseDto.error('Ya hay una solicitud registrada con este correo');
         }
 
         this.persons.push(personRequest);
